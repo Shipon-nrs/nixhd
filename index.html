@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>NixHD</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" /><meta
+    name="theme-color"
+    content="#0d0e11"
+  />
+  <link rel="preload" href="brand.webp" as="image" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" /><link
+    rel="stylesheet"
+    href="discover.css"
+  />
+  <link rel="stylesheet" href="extras.css">
+  <body>
+    <svg
+      class="brand-filters"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <filter id="brand-amber" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="0.00 0.13 0.87 0 0
+ 0.12 0.76 0.12 0 0
+ 0.80 0.20 0.00 0 0
+ 0 0 0 1 0"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <header>
+      <a class="logo" href="#home"><img src="brand.webp" alt="NixHD" /></a>
+      <nav></nav>
+      <div id="actions">
+        <button id="search" aria-label="Search"></button
+        ><button id="random" title="Random" aria-label="Random">
+          <svg
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          >
+            <path
+              d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c1.6-2 3-3 5-3h2m-3-3 3 3-3 3"
+            />
+          </svg></button
+        ><button id="user" aria-label="Account"></button>
+      </div>
+      <aside hidden></aside>
+    </header>
+    <main></main>
+    <footer class="siteFoot">
+      <p>© 2026 NixHD. Made with ❤️ for our users</p>
+      <strong>NixHD does not host, store or distribute any media files. All content is sourced from third-party providers.</strong>
+      <div class="footerMenu">
+        <a href="#domains">Official Domain</a>
+        <button data-policy="Terms">Terms</button>
+        <button data-policy="Privacy">Privacy</button>
+        <button data-policy="DMCA">DMCA</button>
+        <button id="coffee"><span>♥</span> Coffee</button>
+      </div>
+    </footer>
+    <dialog></dialog>
+    <output hidden></output>
+    <script src="catalog.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="discover.js"></script>
+    <script src="search.js"></script>
+  <script src="extras.js"></script></body>
+</html>

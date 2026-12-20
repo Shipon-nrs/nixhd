@@ -1,0 +1,382 @@
+@font-face {
+  font-family: Manrope;
+  src: url(manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --canvas: #0d0e11;
+  --surface: #17181d;
+  --raised: #212228;
+  --stroke: #ffffff16;
+  --ink: #faf9f7;
+  --secondary: #b2b2bd;
+  --amber: #ffb630;
+  --light: #ffcf69;
+  --accent: linear-gradient(115deg, #ffcc65 0%, #ffb733 54%, #ffa41f 100%);
+  --warm: linear-gradient(125deg, #ffb63010, transparent 65%), var(--surface);
+  --ring: #ffbf494d;
+  --dark: #211606;
+}
+body {
+  --gold: var(--amber);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+::selection {
+  background: #ffc155;
+  color: var(--dark);
+}
+:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 3px;
+}
+button,
+a,
+select {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+h1,
+h2,
+h3,
+strong,
+b {
+  font-weight: 800;
+}
+small,
+.muted,
+footer {
+  color: var(--secondary);
+}
+/* Preserve the original artwork. Map the blue channel to the theme at render time. */
+.brand-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.logo {
+  display: block;
+  width: clamp(124px, 9.5vw, 158px);
+  aspect-ratio: 4.26;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  filter: drop-shadow(0 2px 6px #0005);
+}
+.logo img {
+  display: block;
+  position: absolute;
+  left: -6.6%;
+  top: -26%;
+  width: 112.3%;
+  height: auto;
+  max-width: none;
+  filter: url(#brand-amber);
+}
+footer .logo {
+  width: 130px;
+}
+dialog .logo {
+  width: 152px;
+  margin: 6px auto 22px;
+}
+.support .logo {
+  width: 105px;
+  margin: 0;
+}
+header {
+  background: linear-gradient(180deg, #08090b69, transparent);
+  padding-bottom: 34px;
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+nav,
+#actions,
+aside {
+  background: #101115e8;
+  border-color: #ffffff20;
+  box-shadow:
+    0 8px 32px #0004,
+    inset 0 1px #ffffff05;
+}
+nav a {
+  font-weight: 700;
+}
+nav a.active,
+.primary,
+#user,
+.tabs .active,
+.dots .active {
+  background: var(--accent) !important;
+  color: var(--dark) !important;
+}
+.primary,
+#user {
+  box-shadow: 0 3px 18px #eaa32920;
+  border-color: #ffcc6f63;
+}
+.primary:hover,
+#user:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 20px #ffac2a38;
+}
+aside a:hover,
+aside button:hover,
+#actions button:hover {
+  background: #ffb6300e;
+  color: var(--light);
+}
+.hero:before {
+  background:
+    linear-gradient(0deg, var(--canvas), transparent 34%),
+    linear-gradient(90deg, #090a0dd9, transparent 72%),
+    linear-gradient(180deg, #090a0d4d, transparent 35%);
+}
+.hero h1 {
+  font-weight: 800;
+}
+.hero .dune {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 300;
+}
+.dune small {
+  color: #fff3d6;
+}
+.hero p {
+  font-size: clamp(15px, 1.13vw, 19px);
+  line-height: 1.58;
+  color: #efefef;
+  font-weight: 550;
+}
+.hero .meta {
+  font-size: 14px;
+}
+.hero .pill {
+  font-weight: 800;
+}
+.bar h2 {
+  letter-spacing: -0.045em;
+}
+.bar a {
+  font-size: 13px;
+  font-weight: 650;
+}
+.bar a:hover {
+  color: var(--light);
+}
+.brands button,
+.services button,
+.servers button {
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+}
+.brands button {
+  color: #e1e1e6;
+  font-weight: 800;
+  font-size: 17px;
+}
+.brands [data-brand="8"] {
+  letter-spacing: 0.065em;
+}
+.brands [data-brand="337"],
+.brands [data-brand="531"] {
+  font-style: italic;
+}
+.brands button:hover,
+.services button:hover,
+.filters button:hover,
+.hit .quickPlay:hover {
+  border-color: var(--ring);
+  color: var(--light);
+  box-shadow: none;
+}
+.brands button.active,
+.filters button[aria-pressed="true"],
+.sources .servers button.active,
+.services button:focus-visible {
+  background: #ffb63012 !important;
+  color: var(--light) !important;
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.card img {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #ffffff08;
+}
+.cap b {
+  font-weight: 700;
+}
+.card:hover img {
+  outline: 1px solid var(--amber);
+  box-shadow: 0 6px 24px #0006;
+}
+dialog,
+dialog:has(.settings),
+dialog:has(.support) {
+  background:
+    radial-gradient(ellipse 90% 52% at 50% -20%, #e2992640, transparent),
+    #131419;
+  border: 1px solid #ffffff1c;
+  box-shadow: 0 20px 90px #0009;
+}
+dialog:has(.finder) {
+  background: #121318;
+}
+dialog::backdrop {
+  background: #050609ab;
+  backdrop-filter: blur(9px);
+}
+dialog input,
+dialog textarea,
+dialog select,
+.settings input,
+.episodeBtns > * {
+  background: #101115;
+  border-color: var(--stroke);
+  accent-color: var(--amber);
+}
+dialog input:focus,
+dialog textarea:focus,
+select:focus {
+  border-color: var(--ring);
+}
+.settings code,
+#validation,
+.steps b,
+.hour strong,
+.star,
+.on {
+  color: var(--light);
+}
+.finderTop input {
+  background: none;
+}
+.finder .hit.chosen,
+.finder .hit:focus-within {
+  background: linear-gradient(95deg, #ffb63014, #ffffff05);
+  box-shadow: inset 0 0 0 1px #ffbe451f;
+}
+.hit a.quickPlay,
+.hit a.quickPlay:hover {
+  background: var(--accent);
+  color: var(--dark);
+}
+.finderFoot a:hover,
+.finderTop label svg,
+.sources h3 svg {
+  color: var(--amber);
+}
+input::placeholder,
+textarea::placeholder {
+  color: #9999a5;
+}
+.watch .panel,
+.watch .sources.panel {
+  background: var(--surface);
+  border-color: var(--stroke);
+}
+.watch .player .tools,
+.score {
+  background: #191a1f;
+}
+.watch .info:before {
+  background:
+    linear-gradient(0deg, var(--surface), transparent),
+    linear-gradient(90deg, #14151a, #101115ba),
+    var(--cover) center/cover;
+}
+.info dd span,
+.info .pill,
+.episodeBtns select,
+.sources .servers button {
+  background: var(--raised);
+  border-color: var(--stroke);
+}
+.info .pill.on,
+#report {
+  color: var(--light);
+  background: #ffb6300a;
+  border-color: var(--ring);
+}
+.sources .servers button.active:before {
+  background: var(--amber);
+  box-shadow: 0 0 8px #ffb63050;
+}
+.sources .servers button:hover {
+  color: var(--light);
+  box-shadow: 0 0 0 1px var(--ring);
+}
+.libraryHead {
+  background: var(--warm);
+  border-color: var(--stroke);
+}
+.libraryHead .avatar {
+  color: var(--light);
+  border-color: var(--ring);
+}
+footer {
+  border-color: var(--stroke);
+  line-height: 1.65;
+}
+footer button {
+  font-weight: 700;
+}
+@media (max-width: 920px) {
+  nav a {
+    padding-inline: 13px;
+  }
+  .logo {
+    width: 118px;
+  }
+}
+@media (max-width: 800px) {
+  .hero:before {
+    background: linear-gradient(
+      0deg,
+      var(--canvas),
+      #090a0dc4 39%,
+      transparent 79%,
+      #0506099c
+    );
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  header {
+    padding-top: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 7vw, 48px);
+  }
+  .sources .servers button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  header .logo {
+    width: 106px;
+  }
+  #actions button {
+    width: 32px;
+    height: 32px;
+  }
+  .libraryHead .pill {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.support .heart {color:#ffb62b;}
